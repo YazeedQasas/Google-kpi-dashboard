@@ -1,0 +1,176 @@
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  min-height: 100vh;
+}
+
+/* ── App Shell ── */
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* ── Header ── */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-brand { display: flex; align-items: center; gap: 8px; }
+.header-logo { font-size: 22px; }
+.header-title { font-size: 18px; font-weight: 700; color: #0f172a; letter-spacing: -0.3px; }
+.header-meta { display: flex; align-items: center; gap: 14px; }
+.header-date { font-size: 13px; color: #94a3b8; display: none; }
+@media (min-width: 640px) { .header-date { display: block; } }
+.header-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── Main ── */
+.main { flex: 1; padding: 32px 0 64px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ── Page Intro ── */
+.page-intro { margin-bottom: 28px; }
+.page-heading { font-size: 26px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; }
+.page-sub { font-size: 14px; color: #64748b; margin-top: 4px; }
+
+/* ── KPI Grid ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (min-width: 900px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ── KPI Card ── */
+.kpi-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 22px 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--card-color, #6366f1);
+  border-radius: 14px 14px 0 0;
+}
+.kpi-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.09); transform: translateY(-2px); }
+.kpi-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.kpi-icon { font-size: 22px; }
+.kpi-value { font-size: 26px; font-weight: 800; color: #0f172a; letter-spacing: -1px; line-height: 1; margin-bottom: 6px; }
+.kpi-label { font-size: 13px; color: #64748b; font-weight: 500; }
+
+.change { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 20px; }
+.change.positive { background: #dcfce7; color: #16a34a; }
+.change.negative { background: #fee2e2; color: #dc2626; }
+.change.neutral { background: #f1f5f9; color: #64748b; }
+
+/* ── Sections ── */
+.chart-section, .table-section, .form-section {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  padding: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  margin-bottom: 20px;
+}
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.section-title { font-size: 16px; font-weight: 700; color: #0f172a; }
+.section-badge {
+  font-size: 12px; color: #64748b;
+  background: #f1f5f9; padding: 3px 10px; border-radius: 20px;
+}
+
+/* ── Bottom Grid ── */
+.bottom-grid { display: grid; gap: 20px; }
+@media (min-width: 900px) { .bottom-grid { grid-template-columns: 1fr 400px; } }
+
+/* ── Metrics Table ── */
+.table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.metrics-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.metrics-table th {
+  text-align: left; font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.6px; color: #94a3b8; padding: 0 12px 12px 0; border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+.metrics-table td { padding: 13px 12px 13px 0; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+.metrics-table tr:last-child td { border-bottom: none; }
+.metrics-table tr:hover td { background: #f8fafc; }
+.td-date { color: #94a3b8; font-size: 12.5px; white-space: nowrap; }
+.td-metric { font-weight: 600; color: #1e293b; }
+.td-value { font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums; }
+.category-badge {
+  font-size: 11px; font-weight: 600; padding: 3px 9px;
+  border-radius: 20px; background: #f1f5f9; color: #475569; white-space: nowrap;
+}
+.change-pill {
+  font-size: 12px; font-weight: 600; padding: 3px 9px;
+  border-radius: 20px; white-space: nowrap;
+}
+.change-pill.positive { background: #dcfce7; color: #16a34a; }
+.change-pill.negative { background: #fee2e2; color: #dc2626; }
+
+/* ── Add Metric Form ── */
+.form-section { margin-bottom: 0; }
+.add-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: flex; flex-direction: column; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 12.5px; font-weight: 600; color: #475569; }
+.form-group input,
+.form-group select {
+  padding: 9px 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+  background: #fff;
+}
+.form-footer { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.btn-primary {
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+  font-family: inherit;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.success-msg { font-size: 13px; color: #16a34a; font-weight: 600; }
